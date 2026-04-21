@@ -1,0 +1,36 @@
+[package]
+name = "calendar_sync"
+version = "0.1.0"
+edition = "2021"
+description = "Google Calendar synchronization service with MCP integration"
+license = "MIT"
+repository = "https://github.com/yourusername/calendar_sync"
+
+[dependencies]
+# Workspace dependencies
+mcp_authorization = { workspace = true }
+mcp-core = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Google Calendar API
+google-calendar3 = { version = "0.12", features = ["rustls-tls"] }
+hyper = { version = "0.14", features = ["full"] }
+hyper-tls = "0.5"
+
+# Async utilities
+futures = "0.3"
+chrono = { version = "0.4", features = ["serde"] }
+
+# Data structures
+uuid = { version = "1.0", features = ["v4"] }
+
+# Configuration
+config = "0.13"
+
+# Error handling
+thiserror = "1.0"

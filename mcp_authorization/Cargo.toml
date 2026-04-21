@@ -1,0 +1,38 @@
+[package]
+name = "mcp_authorization"
+version = "0.1.0"
+edition = "2021"
+description = "MCP Authorization for Google OAuth2 integration"
+license = "MIT"
+repository = "https://github.com/yourusername/mcp_authorization"
+
+[dependencies]
+# MCP core dependencies
+mcp-core = { workspace = true }
+mcp-authorization = { workspace = true }
+
+# OAuth2 and Google API dependencies
+oauth2 = "5.0"
+google-oauth2 = "0.5"
+hyper = { version = "0.14", features = ["full"] }
+hyper-tls = "0.5"
+
+# JWT handling for tokens
+jsonwebtoken = "8.0"
+chrono = { version = "0.4", features = ["serde"] }
+
+# Configuration
+config = "0.13"
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = "1.0"
